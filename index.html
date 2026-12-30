@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEY STUDIO — 7채널 독립 크리에이터 스튜디오</title>
+<meta name="description" content="KEY STUDIO — 기록은 정확하게, 연출은 영화처럼. 밤에 듣는 이야기·알쓸도면·뇌스트레칭·알고보면 심리·써보고 노트·5-Second Brain·Mind Trick Notes, 7채널 독립 크리에이터 스튜디오.">
+<meta property="og:title" content="KEY STUDIO — 7-Channel Creator Studio">
+<meta property="og:description" content="기록은 정확하게, 연출은 영화처럼 — 7채널 독립 크리에이터 스튜디오. 주 15편 편성, 공개 15편 누적 5,563회.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg-2:#0e121a;
+    --card:#131722;
+    --card-2:#171d2b;
+    --ink:#f3efe6;
+    --muted:#9aa3b2;
+    --faint:#6f7787;
+    --gold:#d4a853;
+    --gold-2:#e6c47a;
+    --line:rgba(243,239,230,.11);
+    --line-2:rgba(243,239,230,.06);
+    --serif-kr:"Noto Serif KR","Noto Sans KR",serif;
+    --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --display:"Playfair Display","Noto Serif KR",Georgia,serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  ::selection{background:rgba(212,168,83,.35);color:#fff}
+  .wrap{width:min(1180px,100% - 56px);margin-inline:auto}
+  @media (max-width:640px){.wrap{width:calc(100% - 36px)}}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- Nav ---------- */
+  .site-nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,13,18,.8);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-2);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:.84rem;font-weight:600;letter-spacing:.24em;color:var(--ink);white-space:nowrap}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(212,168,83,.7);flex:none}
+  .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+  .nav-links a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .2s;font-weight:600}
+  .nav-links a:hover{color:var(--gold-2)}
+  @media (max-width:780px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:clamp(70px,11vw,128px) 0 clamp(56px,7vw,88px);border-bottom:1px solid var(--line-2)}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(960px 540px at 10% -12%, rgba(212,168,83,.17), transparent 62%),
+      radial-gradient(760px 460px at 98% 6%, rgba(70,96,164,.16), transparent 60%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(243,239,230,.035) 1px,transparent 1px);
+    background-size:124px 100%;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 88%);
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),transparent 88%);
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 28px;font-size:.68rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .eyebrow::before{content:"";width:38px;height:1px;background:var(--gold);flex:none}
+  .wordmark{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(2.55rem,8.4vw,7.4rem);line-height:1;letter-spacing:.07em;color:var(--ink)}
+  .wordmark em{font-style:normal;color:var(--gold)}
+  .tagline{margin:28px 0 0;max-width:36em;font-family:var(--serif-kr);font-weight:500;font-size:clamp(1rem,1.9vw,1.3rem);line-height:1.75;color:rgba(243,239,230,.9)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 24px;border-radius:4px;border:1px solid transparent;
+    font-size:.84rem;font-weight:700;letter-spacing:.1em;text-decoration:none;
+    transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease;
+    min-height:46px;
+  }
+  .btn-gold{background:var(--gold);color:#14110a}
+  .btn-gold:hover{background:var(--gold-2);transform:translateY(-1px)}
+  .btn-ghost{border-color:rgba(243,239,230,.22);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+
+  .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(44px,6vw,64px);background:var(--line);border:1px solid var(--line)}
+  .stat{background:var(--bg);padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .stat-num{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.85rem);line-height:1;color:var(--ink);letter-spacing:.01em}
+  .stat-num small{font-family:var(--sans);font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-left:8px;vertical-align:middle;white-space:nowrap}
+  .stat-label{font-size:.78rem;color:var(--muted);line-height:1.55}
+  @media (max-width:860px){.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:480px){.stat{padding:18px 16px 16px}}
+
+  /* ---------- Sections ---------- */
+  .section{padding-top:clamp(64px,9vw,104px)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:32px}
+  .sec-kicker{display:flex;align-items:center;gap:10px;font-size:.68rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+  .sec-kicker::before{content:"";width:22px;height:1px;background:var(--gold);flex:none}
+  .sec-title{margin:10px 0 0;font-family:var(--serif-kr);font-weight:700;font-size:clamp(1.55rem,3.3vw,2.3rem);line-height:1.28;letter-spacing:-.01em}
+  .sec-sub{margin:0;font-size:.78rem;color:var(--muted);letter-spacing:.03em;max-width:30em;line-height:1.6}
+
+  /* ---------- Featured ---------- */
+  .feat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .vid-card{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;
+    padding:26px 26px 22px;border-radius:6px;border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    text-decoration:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .vid-card::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(212,168,83,0) 72%);opacity:.7}
+  .vid-card:hover{transform:translateY(-3px);border-color:rgba(212,168,83,.45);box-shadow:0 18px 40px -22px rgba(0,0,0,.8)}
+  .vid-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .vid-rank{font-family:var(--display);font-style:italic;font-weight:600;font-size:2rem;line-height:1;color:rgba(212,168,83,.9)}
+  .vid-ch{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+  .vid-ch img{width:26px;height:26px;border-radius:50%;flex:none}
+  .vid-ep{margin-top:24px;font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .vid-title{margin:8px 0 26px;font-family:var(--serif-kr);font-weight:700;font-size:clamp(1.14rem,1.9vw,1.4rem);line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+  .vid-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line-2);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .vid-views{display:flex;align-items:baseline;gap:5px;font-family:var(--display);font-weight:600;font-size:2.1rem;line-height:1;color:var(--ink)}
+  .vid-views small{font-family:var(--sans);font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.08em}
+  .vid-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:.74rem;color:var(--muted);text-align:right}
+  .vid-go{color:var(--gold-2);font-weight:700;letter-spacing:.06em;font-size:.76rem;white-space:nowrap}
+
+  .mini-label{margin:34px 0 12px;font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+  .mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .vid-mini{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .22s ease,transform .22s ease}
+  .vid-mini:hover{border-color:rgba(212,168,83,.45);transform:translateY(-2px)}
+  .vid-mini img{width:42px;height:42px;border-radius:50%;flex:none}
+  .m-body{min-width:0;flex:1}
+  .m-ep{font-size:.64rem;font-weight:800;letter-spacing:.18em;color:var(--gold)}
+  .m-title{font-size:.9rem;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .m-ch{font-size:.72rem;color:var(--muted);margin-top:1px}
+  .m-views{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--ink);white-space:nowrap;flex:none}
+  .m-views small{font-family:var(--sans);font-size:.66rem;font-weight:500;color:var(--muted);margin-left:2px}
+  @media (max-width:820px){.feat-grid,.mini-grid{grid-template-columns:1fr}}
+
+  /* ---------- Channels ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .filter{
+    appearance:none;-webkit-appearance:none;background:transparent;border:1px solid var(--line);
+    color:var(--muted);padding:9px 17px;font:inherit;font-size:.78rem;font-weight:600;letter-spacing:.08em;
+    border-radius:999px;cursor:pointer;transition:all .2s ease;
+  }
+  .filter:hover{border-color:var(--gold);color:var(--ink)}
+  .filter.active{background:var(--gold);border-color:var(--gold);color:#14110a;font-weight:800}
+  .ch-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+  .ch-card{
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+    grid-column:span 2;padding:24px;border-radius:6px;border:1px solid var(--line);
+    background:var(--card);transition:border-color .25s ease,transform .25s ease;
+  }
+  .ch-card:hover{border-color:rgba(212,168,83,.4);transform:translateY(-2px)}
+  .ch-card[data-lang="en"]{grid-column:span 3}
+  .ch-card.flagship{
+    grid-column:span 3;padding:30px;
+    background:linear-gradient(155deg,rgba(212,168,83,.11),rgba(19,23,34,1) 46%),var(--card);
+    border-color:rgba(212,168,83,.3);
+  }
+  .ch-card.flagship::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(212,168,83,0) 82%)}
+  .ch-card.hidden{display:none}
+  .ch-head{display:flex;align-items:center;gap:16px}
+  .ch-avatar{width:64px;height:64px;border-radius:50%;flex:none;background:var(--bg);box-shadow:0 0 0 1px rgba(243,239,230,.16),0 8px 22px -10px rgba(0,0,0,.8)}
+  .ch-card.flagship .ch-avatar{width:84px;height:84px}
+  .ch-id{min-width:0}
+  .ch-kind{display:inline-flex;align-items:center;gap:6px;font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .ch-card.flagship .ch-kind{color:var(--gold)}
+  .ch-dot{width:7px;height:7px;border-radius:50%;background:var(--accent,var(--gold));flex:none}
+  .ch-name{margin:0;font-family:var(--serif-kr);font-weight:700;font-size:1.24rem;line-height:1.3;letter-spacing:-.01em}
+  .ch-card.flagship .ch-name{font-size:clamp(1.4rem,2.3vw,1.68rem)}
+  .ch-handle{margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+  .ch-desc{margin:18px 0 0;font-size:.9rem;line-height:1.75;color:rgba(243,239,230,.8)}
+  .ch-card.flagship .ch-desc{font-size:.95rem;max-width:40em}
+  .ch-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tag{font-size:.66rem;font-weight:600;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .ch-foot{margin-top:auto;padding-top:20px}
+  .ch-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding-top:16px;border-top:1px solid var(--line-2)}
+  .ch-meta span{display:block;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .ch-meta strong{display:block;margin-top:4px;font-size:.82rem;font-weight:600;line-height:1.5;color:var(--ink)}
+  .ch-link{
+    margin-top:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 18px;border-radius:4px;border:1px solid rgba(243,239,230,.2);
+    font-size:.78rem;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--ink);
+    transition:border-color .2s ease,color .2s ease,background .2s ease;
+  }
+  .ch-link:hover{border-color:var(--gold);color:var(--gold-2);background:rgba(212,168,83,.06)}
+  @media (max-width:980px){
+    .ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ch-card,.ch-card.flagship,.ch-card[data-lang="en"]{grid-column:span 1}
+  }
+  @media (max-width:640px){
+    .ch-grid{grid-template-columns:1fr}
+    .ch-card.flagship{padding:24px}
+  }
+
+  /* ---------- Schedule ---------- */
+  .sched-banner{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:14px 18px;margin-bottom:22px;border-radius:6px;
+    border:1px solid rgba(212,168,83,.35);
+    background:linear-gradient(90deg,rgba(212,168,83,.15),rgba(212,168,83,.03));
+    font-size:.86rem;line-height:1.5;
+  }
+  .sched-banner .pill{font-size:.6rem;font-weight:800;letter-spacing:.2em;color:#14110a;background:var(--gold);padding:4px 8px;border-radius:3px;flex:none}
+  .sched-banner b{color:var(--gold-2)}
+  .sched{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+  .day{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 12px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+  .day-h{display:flex;align-items:baseline;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+  .dow{font-family:var(--serif-kr);font-weight:700;font-size:1.06rem;line-height:1}
+  .dow-en{font-size:.56rem;font-weight:700;letter-spacing:.2em;color:var(--faint)}
+  .d-count{margin-left:auto;font-size:.64rem;font-weight:700;letter-spacing:.06em;color:var(--gold);white-space:nowrap}
+  .slot{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 10px 9px;border-radius:4px;border:1px solid var(--line-2);background:rgba(255,255,255,.018)}
+  .s-time{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.2;letter-spacing:.04em;color:var(--ink)}
+  .s-time::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dot,var(--gold));flex:none}
+  .s-ch{font-size:.78rem;font-weight:600;line-height:1.4;color:var(--ink)}
+  .s-type{font-size:.64rem;color:var(--muted);letter-spacing:.04em;line-height:1.4}
+  .slot.hl{border-color:rgba(212,168,83,.48);background:linear-gradient(160deg,rgba(212,168,83,.18),rgba(212,168,83,.04))}
+  .slot.hl .s-ch{color:var(--gold-2)}
+  .slot.hl .s-time::before{box-shadow:0 0 10px rgba(212,168,83,.8)}
+  .sched-note{margin:16px 0 0;font-size:.74rem;color:var(--muted);line-height:1.75}
+  @media (max-width:960px){
+    .sched{grid-template-columns:1fr;gap:10px}
+    .day{padding:14px 16px}
+    .slot{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:10px;align-items:center;padding:10px 12px}
+    .s-time{grid-row:1 / span 2;font-size:.92rem}
+    .s-ch,.s-type{grid-column:2}
+  }
+
+  /* ---------- Production system ---------- */
+  .sys-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .sys-card{position:relative;overflow:hidden;padding:28px 26px 26px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+  .sys-card::before{content:"";position:absolute;left:0;top:0;right:0;height:1px;background:linear-gradient(90deg,rgba(212,168,83,.6),rgba(212,168,83,0) 65%)}
+  .sys-num{font-family:var(--display);font-style:italic;font-weight:600;font-size:1.5rem;line-height:1;color:var(--gold)}
+  .sys-en{margin-top:20px;font-size:.62rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+  .sys-title{margin:8px 0 0;font-family:var(--serif-kr);font-weight:700;font-size:1.26rem;line-height:1.4;letter-spacing:-.01em}
+  .sys-desc{margin:12px 0 0;font-size:.88rem;line-height:1.8;color:rgba(243,239,230,.78)}
+  @media (max-width:760px){.sys-grid{grid-template-columns:1fr}}
+
+  /* ---------- Blog ---------- */
+  .blog-card{
+    display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center;
+    padding:36px;border-radius:6px;border:1px solid rgba(212,168,83,.26);
+    background:linear-gradient(135deg,rgba(212,168,83,.1),rgba(19,23,34,1) 55%),var(--card);
+  }
+  .blog-title{margin:10px 0 0;font-family:var(--serif-kr);font-weight:700;font-size:clamp(1.5rem,2.8vw,2.05rem);line-height:1.35;letter-spacing:-.01em}
+  .blog-desc{margin:14px 0 0;font-size:.94rem;line-height:1.8;color:rgba(243,239,230,.8);max-width:38em}
+  .blog-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .blog-cta{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:6px;border:1px solid var(--line);background:rgba(11,13,18,.55)}
+  .blog-id{display:flex;align-items:center;gap:14px}
+  .blog-id img{width:56px;height:56px;border-radius:50%;flex:none}
+  .blog-id strong{display:block;font-size:.95rem;font-weight:700;line-height:1.3}
+  .blog-id span{display:block;font-size:.72rem;color:var(--muted)}
+  .blog-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;color:var(--gold-2);text-decoration:none;word-break:break-all}
+  .blog-cta .btn{width:100%}
+  @media (max-width:820px){
+    .blog-card{grid-template-columns:1fr;padding:26px}
+    .blog-cta{padding:18px}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:clamp(64px,9vw,110px);border-top:1px solid var(--line);padding:36px 0 44px}
+  .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+  .foot-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.24em;color:var(--ink)}
+  .foot-copy{font-size:.74rem;color:var(--muted);letter-spacing:.03em}
+  .foot-note{margin:12px 0 0;font-size:.7rem;color:var(--faint);line-height:1.7}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="KEY STUDIO 홈"><span class="brand-dot" aria-hidden="true"></span>KEY STUDIO</a>
+    <nav aria-label="주요 섹션">
+      <ul class="nav-links">
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#channels">Channels</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#system">System</a></li>
+        <li><a href="#blog">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <p class="eyebrow">7-Channel Independent Creator Studio · Est. 2026</p>
+      <h1 class="wordmark" id="heroTitle">KEY <em>STUDIO</em></h1>
+      <p class="tagline">기록은 정확하게, 연출은 영화처럼 — 7채널 독립 크리에이터 스튜디오</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#channels">채널 보기</a>
+        <a class="btn btn-ghost" href="#schedule">편성표</a>
+      </div>
+
+      <div class="hero-stats" role="list" aria-label="핵심 라이브 지표">
+        <div class="stat" role="listitem">
+          <div class="stat-num">7<small>Channels</small></div>
+          <div class="stat-label">KR 5 · EN 2 · 유튜브 채널</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-num">15<small>편 / 주</small></div>
+          <div class="stat-label">주간 업로드 편성</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-num">5,563<small>회</small></div>
+          <div class="stat-label">공개 15편 누적 조회수 · 좋아요 36 · 구독 13</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="stat-num">1<small>Blog</small></div>
+          <div class="stat-label">써보고 노트 · 티스토리</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED ================= -->
+  <section class="section" id="featured" aria-labelledby="featTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Featured · Top Performing</div>
+          <h2 class="sec-title" id="featTitle">조회수 TOP 4</h2>
+        </div>
+        <p class="sec-sub">공개 15편 실시간 스냅샷 · 2026-12-30 12:00 KST</p>
+      </div>
+
+      <div class="feat-grid">
+        <a class="vid-card" href="https://www.youtube.com/shorts/7QL-gwVw26U" target="_blank" rel="noopener" aria-label="뇌스트레칭 EP.02 순간 기억력 테스트 — 1,163회, 영상 보기">
+          <div class="vid-top">
+            <span class="vid-rank" aria-hidden="true">01</span>
+            <span class="vid-ch"><img src="assets/avatars/brainstretch.png" alt="" width="26" height="26" loading="lazy">뇌스트레칭</span>
+          </div>
+          <div class="vid-ep">EP.02 · 관찰·추리 퀴즈</div>
+          <h3 class="vid-title">순간 기억력 테스트</h3>
+          <div class="vid-foot">
+            <div class="vid-views">1,163<small>회</small></div>
+            <div class="vid-side"><span>좋아요 3 · 2026.12.26</span><span class="vid-go">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a class="vid-card" href="https://www.youtube.com/shorts/nsVeDlaHG10" target="_blank" rel="noopener" aria-label="밤에 듣는 이야기 EP.02 1609년 조선왕조실록, 다섯 고을 하늘에 나타난 것 — 1,053회, 영상 보기">
+          <div class="vid-top">
+            <span class="vid-rank" aria-hidden="true">02</span>
+            <span class="vid-ch"><img src="assets/avatars/nightstories.png" alt="" width="26" height="26" loading="lazy">밤에 듣는 이야기</span>
+          </div>
+          <div class="vid-ep">EP.02 · 조선·고려 실록 미스터리</div>
+          <h3 class="vid-title">1609년 조선왕조실록,<br>다섯 고을 하늘에 나타난 것</h3>
+          <div class="vid-foot">
+            <div class="vid-views">1,053<small>회</small></div>
+            <div class="vid-side"><span>좋아요 11 · 2026.12.27</span><span class="vid-go">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a class="vid-card" href="https://www.youtube.com/shorts/JuGJ6AFIatk" target="_blank" rel="noopener" aria-label="알쓸도면 EP.01 영하 10도, 예열 5분 하면 오히려 손해 보는 이유 — 896회, 영상 보기">
+          <div class="vid-top">
+            <span class="vid-rank" aria-hidden="true">03</span>
+            <span class="vid-ch"><img src="assets/avatars/alseuldomyeon.png" alt="" width="26" height="26" loading="lazy">알쓸도면</span>
+          </div>
+          <div class="vid-ep">EP.01 · 일상·공학 설계의 반전</div>
+          <h3 class="vid-title">영하 10도, 예열 5분 하면<br>오히려 손해 보는 이유</h3>
+          <div class="vid-foot">
+            <div class="vid-views">896<small>회</small></div>
+            <div class="vid-side"><span>좋아요 4 · 2026.12.26</span><span class="vid-go">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a class="vid-card" href="https://www.youtube.com/shorts/rW3ZLRh8jb8" target="_blank" rel="noopener" aria-label="알고보면 심리 EP.02 영화관 팝콘 중자 미끼 효과 — 681회, 영상 보기">
+          <div class="vid-top">
+            <span class="vid-rank" aria-hidden="true">04</span>
+            <span class="vid-ch"><img src="assets/avatars/algobomyeon.png" alt="" width="26" height="26" loading="lazy">알고보면 심리</span>
+          </div>
+          <div class="vid-ep">EP.02 · 논문 기반 인지편향</div>
+          <h3 class="vid-title">영화관 팝콘 중자<br>미끼 효과</h3>
+          <div class="vid-foot">
+            <div class="vid-views">681<small>회</small></div>
+            <div class="vid-side"><span>좋아요 4 · 2026.12.29</span><span class="vid-go">영상 보기 ↗</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="mini-label">EN Channels · 대표 공개작</div>
+      <div class="mini-grid">
+        <a class="vid-mini" href="https://www.youtube.com/shorts/7s3Mmh1nPho" target="_blank" rel="noopener" aria-label="5-Second Brain EP.01 95% FAIL This Level 3 Brain Test! — 435회, 영상 보기">
+          <img src="assets/avatars/5secondbrain.png" alt="" width="42" height="42" loading="lazy">
+          <div class="m-body">
+            <div class="m-ep">5-SECOND BRAIN · EP.01</div>
+            <div class="m-title">95% FAIL This Level 3 Brain Test!</div>
+            <div class="m-ch">좋아요 7 · 2026.12.26</div>
+          </div>
+          <div class="m-views">435<small>회</small></div>
+        </a>
+        <a class="vid-mini" href="https://www.youtube.com/shorts/3_O-6_y6Qoo" target="_blank" rel="noopener" aria-label="Mind Trick Notes EP.01 Why $9.99 Feels WAY Cheaper Than $10.00 — 103회, 영상 보기">
+          <img src="assets/avatars/mindtrick.png" alt="" width="42" height="42" loading="lazy">
+          <div class="m-body">
+            <div class="m-ep">MIND TRICK NOTES · EP.01</div>
+            <div class="m-title">Why $9.99 Feels WAY Cheaper Than $10.00</div>
+            <div class="m-ch">좋아요 0 · 2026.12.27</div>
+          </div>
+          <div class="m-views">103<small>회</small></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHANNELS ================= -->
+  <section class="section" id="channels" aria-labelledby="chTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Lineup · 7 Channels</div>
+          <h2 class="sec-title" id="chTitle">7 Channels Lineup</h2>
+        </div>
+        <p class="sec-sub">Flagship 2 · KR 3 · EN 2 — 모든 채널은 독립 보이스와 고유 포맷으로 운영됩니다.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="채널 분류 필터">
+        <button class="filter active" type="button" role="tab" aria-selected="true" data-filter="all">전체 7</button>
+        <button class="filter" type="button" role="tab" aria-selected="false" data-filter="flagship">Flagship 2</button>
+        <button class="filter" type="button" role="tab" aria-selected="false" data-filter="kr">KR 5</button>
+        <button class="filter" type="button" role="tab" aria-selected="false" data-filter="en">EN 2</button>
+      </div>
+      <span class="sr-only" id="filterStatus" aria-live="polite"></span>
+
+      <div class="ch-grid" id="channelGrid">
+
+        <!-- Flagship: 밤에 듣는 이야기 -->
+        <article class="ch-card flagship" data-group="flagship kr" data-lang="kr" style="--accent:#e2c98a">
+          <div class="ch-head">
+            <img class="ch-avatar" src="assets/avatars/nightstories.png" alt="밤에 듣는 이야기 채널 아바타" width="84" height="84" loading="lazy">
+            <div class="ch-id">
+              <div class="ch-kind"><span class="ch-dot" aria-hidden="true"></span>Flagship · KR</div>
+              <h3 class="ch-name">밤에 듣는 이야기</h3>
+              <div class="ch-handle">@nightstories_kr</div>
+            </div>
+          </div>
+          <p class="ch-desc">조선왕조실록·고려사에 남은 기이한 기록을 1차 사료 그대로 따라가는 과거사 미스터리. 밤 9시, 두세 분의 이야기로 그날의 하늘과 궁궐로 데려갑니다.</p>
+          <div class="ch-tags"><span class="tag">조선·고려 실록 미스터리</span><span class="tag">화·목·일 주 3회</span></div>
+          <div class="ch-foot">
+            <div class="ch-meta">
+              <div><span>Cadence</span><strong>화·목·일 21:00 · 주 3회</strong></div>
+              <div><span>Public</span><strong>공개 1편 · 누적 1,053회</strong></div>
+            </div>
+            <a class="ch-link" href="https://www.youtube.com/@nightstories_kr" target="_blank" rel="noopener">YouTube 채널 바로가기 ↗</a>
+          </div>
+        </article>
+
+        <!-- Flagship: 알쓸도면 -->
+        <article class="ch-card flagship" data-group="flagship kr" data-lang="kr" style="--accent:#fbbf24">
+          <div class="ch-head">
+            <img class="ch-avatar" src="assets/avatars/alseuldomyeon.png" alt="알쓸도면 채널 아바타" width="84" height="84" loading="lazy">
+            <div class="ch-id">
+              <div class="ch-kind"><span class="ch-dot" aria-hidden="true"></span>Flagship · KR</div>
+              <h3 class="ch-name">알쓸도면</h3>
+              <div class="ch-handle">@alseuldomyeon</div>
+            </div>
+          </div>
+          <p class="ch-desc">일상에서 당연하게 지나치는 구조와 설계의 반전을 도면처럼 파헤치는 공학 탐사. 짧은 쇼츠와 10~15분 롱폼을 오가는 투트랙 편성입니다.</p>
+          <div class="ch-tags"><span class="tag">일상·공학 설계의 반전</span><span class="tag">쇼츠 2 + 롱폼 1</span></div>
+          <div class="ch-foot">
+            <div class="ch-meta">
+              <div><span>Cadence</span><strong>월·목 19:00 쇼츠 · 금 롱폼 · 주 3회</strong></div>
+              <div><span>Public</span><strong>공개 2편 · 누적 993회</strong></div>
+            </div>
+            <a class="ch-link" href="https://www.youtube.com/@alseuldomyeon" target="_blank" rel="noopener">YouTube 채널 바로가기 ↗</a>
+          </div>
+        </article>
+
+        <!-- KR: 뇌스트레칭 -->
+        <article class="ch-card" data-group="kr" data-lang="kr" style="--accent:#2dd4bf">
+          <div class="ch-head">
+            <img class="ch-avatar" src="assets/avatars/brainstretch.png" alt="뇌스트레칭 채널 아바타" width="64" height="64" loading="lazy">
+            <div class="ch-id">
+              <div class="ch-kind"><span class="ch-dot" aria-hidden="true"></span>KR Channel</div>
+              <h3 class="ch-name">뇌스트레칭</h3>
+              <div class="ch-handle">@brainstretch_kr</div>
+            </div>
+          </div>
+          <p class="ch-desc">그림 속 '이상한 점 1가지'를 찾아내는 관찰·추리 퀴즈. 5~7초의 타이머와 함께하는 짧은 두뇌 스트레칭.</p>
+          <div class="ch-tags"><span class="tag">관찰·추리 퀴즈</span></div>
+          <div class="ch-foot">
+            <div class="ch-meta">
+              <div><span>Cadence</span><strong>화·토 09:00 · 주 2회</strong></div>
+              <div><span>Public</span><strong>공개 3편 · 누적 1,499회</strong></div>
+            </div>
+            <a class="ch-link" href="https://www.youtube.com/@brainstretch_kr" target="_blank" rel="noopener">YouTube 채널 바로가기 ↗</a>
+          </div>
+        </article>
+
+        <!-- KR: 알고보면 심리 -->
+        <article class="ch-card" data-group="kr" data-lang="kr" style="--accent:#a78bfa">
+          <div class="ch-head">
+            <img class="ch-avatar" src="assets/avatars/algobomyeon.png" alt="알고보면 심리 채널 아바타" width="64" height="64" loading="lazy">
+            <div class="ch-id">
+              <div class="ch-kind"><span class="ch-dot" aria-hidden="true"></span>KR Channel</div>
+              <h3 class="ch-name">알고보면 심리</h3>
+              <div class="ch-handle">@algobomyeon_psych</div>
+            </div>
+          </div>
+          <p class="ch-desc">논문 기반 인지편향을 1분 안에. 왜 9,900원이 훨씬 싸 보이는지, 미끼 효과가 선택을 어떻게 바꾸는지.</p>
+          <div class="ch-tags"><span class="tag">논문 기반 인지편향</span></div>
+          <div class="ch-foot">
+            <div class="ch-meta">
+              <div><span>Cadence</span><strong>수·일 14:00 · 주 2회</strong></div>
+              <div><span>Public</span><strong>공개 2편 · 누적 992회</strong></div>
+            </div>
+            <a class="ch-link" href="https://www.youtube.com/@algobomyeon_psych" target="_blank" rel="noopener">YouTube 채널 바로가기 ↗</a>
+          </div>
+        </article>
+
+        <!-- KR: 써보고 노트 -->
+        <article class="ch-card" data-group="kr" data-lang="kr" style="--accent:#4ade80">
+          <div class="ch-head">
+            <img class="ch-avatar" src="assets/avatars/sseobogonote.png" alt="써보고 노트 채널 아바타" width="64" height="64" loading="lazy">
+            <div class="ch-id">
+              <div class="ch-kind"><span class="ch-dot" aria-hidden="true"></span>KR Channel</div>
+              <h3 class="ch-name">써보고 노트</h3>
+              <div class="ch-handle">@sseobogonote</div>
+            </div>
+          </div>
+          <p class="ch-desc">생활 팁과 '기준'을 정리하는 노트. 물때·배수구·보일러처럼 매일 겪지만 아무도 정리해 주지 않은 것들.</p>
+          <div class="ch-tags"><span class="tag">생활 팁 · 기준 정리</span></div>
+          <div class="ch-foot">
+            <div class="ch-meta">
+              <div><span>Cadence</span><strong>월 11:00 · 주 1회</strong></div>
+              <div><span>Public</span><strong>공개 3편 · 누적 126회</strong></div>
+            </div>
+            <a class="ch-link" href="https://www.youtube.com/@sseobogonote" target="_blank" rel="noopener">YouTube 채널 바로가기 ↗</a>
+          </div>
+        </article>
+
+        <!-- EN: 5-Second Brain -->
+        <article class="ch-card" data-group="en" data-lang="en" style="--accent:#60a5fa">
+          <div class="ch-head">
+            <img class="ch-avatar" src="assets/avatars/5secondbrain.png" alt="5-Second Brain 채널 아바타" width="64" height="64" loading="lazy">
+            <div class="ch-id">
+              <div class="ch-kind"><span class="ch-dot" aria-hidden="true"></span>EN Channel</div>
+              <h3 class="ch-name">5-Second Brain</h3>
+              <div class="ch-handle">@5secondbrain_en</div>
+            </div>
+          </div>
+          <p class="ch-desc">English visual brain quiz. Spot What's Wrong — 5 to 7 seconds per picture, three rounds. 100% English, zero Korean text.</p>
+          <div class="ch-tags"><span class="tag">EN Visual Brain Quiz</span></div>
+          <div class="ch-foot">
+            <div class="ch-meta">
+              <div><span>Cadence</span><strong>화·토 22:00 · 주 2회</strong></div>
+              <div><span>Public</span><strong>공개 2편 · 누적 708회</strong></div>
+            </div>
+            <a class="ch-link" href="https://www.youtube.com/@5secondbrain_en" target="_blank" rel="noopener">YouTube 채널 바로가기 ↗</a>
+          </div>
+        </article>
+
+        <!-- EN: Mind Trick Notes -->
+        <article class="ch-card" data-group="en" data-lang="en" style="--accent:#93c5fd">
+          <div class="ch-head">
+            <img class="ch-avatar" src="assets/avatars/mindtrick.png" alt="Mind Trick Notes 채널 아바타" width="64" height="64" loading="lazy">
+            <div class="ch-id">
+              <div class="ch-kind"><span class="ch-dot" aria-hidden="true"></span>EN Channel</div>
+              <h3 class="ch-name">Mind Trick Notes</h3>
+              <div class="ch-handle">@mindtricknotes</div>
+            </div>
+          </div>
+          <p class="ch-desc">Behavioral psychology in under a minute. Decoy effect, loss aversion, anchoring — why your brain pays $9.99 without blinking.</p>
+          <div class="ch-tags"><span class="tag">EN Behavioral Psychology</span></div>
+          <div class="ch-foot">
+            <div class="ch-meta">
+              <div><span>Cadence</span><strong>수·금 00:00 · 주 2회</strong></div>
+              <div><span>Public</span><strong>공개 2편 · 누적 192회</strong></div>
+            </div>
+            <a class="ch-link" href="https://www.youtube.com/@mindtricknotes" target="_blank" rel="noopener">YouTube 채널 바로가기 ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCHEDULE ================= -->
+  <section class="section" id="schedule" aria-labelledby="schedTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Weekly Schedule · 15 Drops</div>
+          <h2 class="sec-title" id="schedTitle">주 15편 편성표</h2>
+        </div>
+        <p class="sec-sub">모든 시간 KST · 월요일부터 일요일까지, 매일 2~3편.</p>
+      </div>
+
+      <div class="sched-banner">
+        <span class="pill">UPGRADE</span>
+        <span><b>밤에 듣는 이야기</b> — 화·목·일 21:00, 주 3회 편성으로 확대</span>
+      </div>
+
+      <div class="sched" role="list" aria-label="주간 편성표">
+        <div class="day" role="listitem">
+          <div class="day-h"><span class="dow">월</span><span class="dow-en">MON</span><span class="d-count">2편</span></div>
+          <div class="slot" style="--dot:#4ade80">
+            <div class="s-time">11:00</div>
+            <div class="s-ch">써보고 노트</div>
+            <div class="s-type">생활 팁 · 쇼츠</div>
+          </div>
+          <div class="slot" style="--dot:#fbbf24">
+            <div class="s-time">19:00</div>
+            <div class="s-ch">알쓸도면</div>
+            <div class="s-type">쇼츠</div>
+          </div>
+        </div>
+
+        <div class="day" role="listitem">
+          <div class="day-h"><span class="dow">화</span><span class="dow-en">TUE</span><span class="d-count">3편</span></div>
+          <div class="slot" style="--dot:#2dd4bf">
+            <div class="s-time">09:00</div>
+            <div class="s-ch">뇌스트레칭</div>
+            <div class="s-type">관찰·추리 퀴즈</div>
+          </div>
+          <div class="slot hl" style="--dot:#e2c98a">
+            <div class="s-time">21:00</div>
+            <div class="s-ch">밤에 듣는 이야기</div>
+            <div class="s-type">실록 미스터리 · 신규 편성</div>
+          </div>
+          <div class="slot" style="--dot:#60a5fa">
+            <div class="s-time">22:00</div>
+            <div class="s-ch">5-Second Brain</div>
+            <div class="s-type">EN Visual Quiz</div>
+          </div>
+        </div>
+
+        <div class="day" role="listitem">
+          <div class="day-h"><span class="dow">수</span><span class="dow-en">WED</span><span class="d-count">2편</span></div>
+          <div class="slot" style="--dot:#93c5fd">
+            <div class="s-time">00:00</div>
+            <div class="s-ch">Mind Trick Notes</div>
+            <div class="s-type">EN 심리 · 자정</div>
+          </div>
+          <div class="slot" style="--dot:#a78bfa">
+            <div class="s-time">14:00</div>
+            <div class="s-ch">알고보면 심리</div>
+            <div class="s-type">논문 기반 인지편향</div>
+          </div>
+        </div>
+
+        <div class="day" role="listitem">
+          <div class="day-h"><span class="dow">목</span><span class="dow-en">THU</span><span class="d-count">2편</span></div>
+          <div class="slot" style="--dot:#fbbf24">
+            <div class="s-time">19:00</div>
+            <div class="s-ch">알쓸도면</div>
+            <div class="s-type">쇼츠</div>
+          </div>
+          <div class="slot hl" style="--dot:#e2c98a">
+            <div class="s-time">21:00</div>
+            <div class="s-ch">밤에 듣는 이야기</div>
+            <div class="s-type">실록 미스터리</div>
+          </div>
+        </div>
+
+        <div class="day" role="listitem">
+          <div class="day-h"><span class="dow">금</span><span class="dow-en">FRI</span><span class="d-count">2편</span></div>
+          <div class="slot" style="--dot:#93c5fd">
+            <div class="s-time">00:00</div>
+            <div class="s-ch">Mind Trick Notes</div>
+            <div class="s-type">EN 심리 · 자정</div>
+          </div>
+          <div class="slot" style="--dot:#fbbf24">
+            <div class="s-time">19:00</div>
+            <div class="s-ch">알쓸도면</div>
+            <div class="s-type">롱폼 · 10~15분 (19:00 목표)</div>
+          </div>
+        </div>
+
+        <div class="day" role="listitem">
+          <div class="day-h"><span class="dow">토</span><span class="dow-en">SAT</span><span class="d-count">2편</span></div>
+          <div class="slot" style="--dot:#2dd4bf">
+            <div class="s-time">09:00</div>
+            <div class="s-ch">뇌스트레칭</div>
+            <div class="s-type">관찰·추리 퀴즈</div>
+          </div>
+          <div class="slot" style="--dot:#60a5fa">
+            <div class="s-time">22:00</div>
+            <div class="s-ch">5-Second Brain</div>
+            <div class="s-type">EN Visual Quiz</div>
+          </div>
+        </div>
+
+        <div class="day" role="listitem">
+          <div class="day-h"><span class="dow">일</span><span class="dow-en">SUN</span><span class="d-count">2편</span></div>
+          <div class="slot" style="--dot:#a78bfa">
+            <div class="s-time">14:00</div>
+            <div class="s-ch">알고보면 심리</div>
+            <div class="s-type">논문 기반 인지편향</div>
+          </div>
+          <div class="slot hl" style="--dot:#e2c98a">
+            <div class="s-time">21:00</div>
+            <div class="s-ch">밤에 듣는 이야기</div>
+            <div class="s-type">실록 미스터리</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sched-note">※ 전체 시간은 KST 기준입니다. 00:00 편성은 자정(0시) 시작이며, 알쓸도면 롱폼은 19:00 업로드를 목표로 합니다. · 주간 합계: 화 3편 + 나머지 6일 각 2편 = 15편</p>
+    </div>
+  </section>
+
+  <!-- ================= SYSTEM ================= -->
+  <section class="section" id="system" aria-labelledby="sysTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Production System</div>
+          <h2 class="sec-title" id="sysTitle">제작 원칙 4</h2>
+        </div>
+        <p class="sec-sub">정확한 기록과 영화 같은 연출을 함께 지키기 위한 제작 파이프라인.</p>
+      </div>
+
+      <div class="sys-grid">
+        <article class="sys-card">
+          <div class="sys-num" aria-hidden="true">01</div>
+          <div class="sys-en">Primary-Source Verification</div>
+          <h3 class="sys-title">1차 원문 교차 검증</h3>
+          <p class="sys-desc">국편 실록과 논문 원문을 직접 대조합니다. 수치와 사료, 출처는 최종 검수까지 1차 자료를 기준으로 삼습니다.</p>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-num" aria-hidden="true">02</div>
+          <div class="sys-en">Multi-AI Script Cross-Review</div>
+          <h3 class="sys-title">다중 AI 대본 교차 평가 &amp; 비교</h3>
+          <p class="sys-desc">여러 AI가 쓴 초안을 서로 비교하고 채점합니다. 더 정확하고 더 매력적인 안을 골라 다듬습니다.</p>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-num" aria-hidden="true">03</div>
+          <div class="sys-en">6-Point QA</div>
+          <h3 class="sys-title">6항목 QA — 수치·팩트·말투·시각·오디오·정책</h3>
+          <p class="sys-desc">모든 영상은 수치 · 팩트 · 말투 · 시각 · 오디오 · 정책의 6항목 교차 검수를 통과해야 공개됩니다.</p>
+        </article>
+
+        <article class="sys-card">
+          <div class="sys-num" aria-hidden="true">04</div>
+          <div class="sys-en">Dedicated Voices &amp; Shorts Safe Area</div>
+          <h3 class="sys-title">채널별 전담 보이스 9종 &amp; Shorts 모바일 안전영역</h3>
+          <p class="sys-desc">채널마다 전담 보이스 9종으로 톤을 통일하고, 모바일 Shorts UI 안전영역(y 200~1,360px · x 60~900px) 안에 자막과 카드를 설계합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BLOG ================= -->
+  <section class="section" id="blog" aria-labelledby="blogTitle">
+    <div class="wrap">
+      <div class="blog-card">
+        <div>
+          <div class="sec-kicker">Blog Companion</div>
+          <h2 class="blog-title" id="blogTitle">써보고 노트 — 영상보다 긴 생활 기준</h2>
+          <p class="blog-desc">영상에서 짧게 다룬 생활 팁과 기준을 글로 더 길게 정리합니다. 보일러 난방비, 욕실·배수구 관리처럼 생활 속에서 바로 써먹는 이야기.</p>
+          <div class="blog-tags">
+            <span class="tag">생활 팁</span>
+            <span class="tag">기준 정리</span>
+            <span class="tag">보일러 · 난방비</span>
+          </div>
+        </div>
+        <div class="blog-cta">
+          <div class="blog-id">
+            <img src="assets/avatars/sseobogonote.png" alt="써보고 노트 블로그 아이콘" width="56" height="56" loading="lazy">
+            <div>
+              <strong>써보고 노트</strong>
+              <span>Tistory Blog</span>
+            </div>
+          </div>
+          <a class="blog-url" href="https://sseobogonote.tistory.com" target="_blank" rel="noopener">sseobogonote.tistory.com</a>
+          <a class="btn btn-gold" href="https://sseobogonote.tistory.com" target="_blank" rel="noopener">블로그 방문 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <span class="foot-brand"><span class="brand-dot" aria-hidden="true"></span>KEY STUDIO</span>
+      <span class="foot-copy">© 2026 KEY STUDIO · Data snapshot: 2026-12-30 KST</span>
+    </div>
+    <p class="foot-note">YouTube 채널·영상 지표는 2026-12-30 12:00 KST 공개 데이터 기준입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('.ch-card');
+  var status = document.getElementById('filterStatus');
+  if(!tabs.length || !cards.length) return;
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var f = tab.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var groups = (card.getAttribute('data-group') || '').split(/\s+/);
+        var show = (f === 'all') || groups.indexOf(f) !== -1;
+        card.classList.toggle('hidden', !show);
+        if(show) shown++;
+      });
+      if(status) status.textContent = shown + '개 채널 표시 중';
+    });
+  });
+})();
+</script>
+</body>
+</html>
