@@ -151,7 +151,7 @@
   .m-ch{font-size:.72rem;color:var(--muted);margin-top:1px}
   .m-views{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--ink);white-space:nowrap;flex:none}
   .m-views small{font-family:var(--sans);font-size:.66rem;font-weight:500;color:var(--muted);margin-left:2px}
-  @media (max-width:820px){.feat-grid,.mini-grid{grid-template-columns:1fr}}
+  @media (max-width:820px){.feat-grid,.mini-grid{grid-template-columns:minmax(0,1fr)}}
 
   /* ---------- Channels ---------- */
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
@@ -207,7 +207,7 @@
     .ch-card,.ch-card.flagship,.ch-card[data-lang="en"]{grid-column:span 1}
   }
   @media (max-width:640px){
-    .ch-grid{grid-template-columns:1fr}
+    .ch-grid{grid-template-columns:minmax(0,1fr)}
     .ch-card.flagship{padding:24px}
   }
 
@@ -237,7 +237,7 @@
   .slot.hl .s-time::before{box-shadow:0 0 10px rgba(212,168,83,.8)}
   .sched-note{margin:16px 0 0;font-size:.74rem;color:var(--muted);line-height:1.75}
   @media (max-width:960px){
-    .sched{grid-template-columns:1fr;gap:10px}
+    .sched{grid-template-columns:minmax(0,1fr);gap:10px}
     .day{padding:14px 16px}
     .slot{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:10px;align-items:center;padding:10px 12px}
     .s-time{grid-row:1 / span 2;font-size:.92rem}
@@ -252,7 +252,7 @@
   .sys-en{margin-top:20px;font-size:.62rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
   .sys-title{margin:8px 0 0;font-family:var(--serif-kr);font-weight:700;font-size:1.26rem;line-height:1.4;letter-spacing:-.01em}
   .sys-desc{margin:12px 0 0;font-size:.88rem;line-height:1.8;color:rgba(243,239,230,.78)}
-  @media (max-width:760px){.sys-grid{grid-template-columns:1fr}}
+  @media (max-width:760px){.sys-grid{grid-template-columns:minmax(0,1fr)}}
 
   /* ---------- Blog ---------- */
   .blog-card{
@@ -271,7 +271,7 @@
   .blog-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;color:var(--gold-2);text-decoration:none;word-break:break-all}
   .blog-cta .btn{width:100%}
   @media (max-width:820px){
-    .blog-card{grid-template-columns:1fr;padding:26px}
+    .blog-card{grid-template-columns:minmax(0,1fr);padding:26px}
     .blog-cta{padding:18px}
   }
 
